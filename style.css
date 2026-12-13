@@ -729,48 +729,65 @@ details p {
 
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
 
     box-shadow: 0 5px 20px rgba(0,0,0,0.12);
-
     z-index: 1;
 
-    position: relative;
+    white-space: normal;
 }
 
 /* 歡迎標題 */
 .welcome-dialog h2 {
-    font-size: 30px;
+    font-size: 35px;
     margin: 0;
     color: #879A83;
+
+    position: relative;
+    top: 18px;
 }
 
 /* 歡迎文字 */
 .welcome-dialog p {
+    font-family: "Noto Serif TC", sans-serif;
     font-size: 16px;
-    line-height: 1.8;
+    line-height: 1.9;
+    font-weight: 500;
 }
-
 /* OK 按鈕 */
 #welcome-ok {
     align-self: center;
-    transform: translate(0px, -20px);
+
+    width: 120px;
+    height: 60px;
+    padding: 0;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     background-color: #8FBBA5;
     color: white;
 
-    padding: 18px 40px;
     border: none;
     border-radius: 999px;
 
+    font-family: "M PLUS Rounded 1c", sans-serif;
     font-size: 20px;
-    cursor: pointer;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
 
+    cursor: pointer;
+    transform: translateY(-20px);
     transition: transform 0.3s ease;
 }
 
 #welcome-ok:hover {
-    transform: translateY(-25px) scale(1.12);
+    transform: translateY(-25px) scale(1.08);
 }
 
 /* 右側小人暫存區 */
@@ -862,6 +879,81 @@ details p {
     pointer-events: none;
 }
 
+/* 修正歡迎視窗 OK 文字置中 */
+#welcome-dialog #welcome-ok,
+#welcome-ok {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    text-align: center !important;
+    text-indent: 0 !important;
+    direction: ltr !important;
+
+    padding: 0 !important;
+    padding-inline: 0 !important;
+}
+
+/* 歡迎視窗的說明文字 */
+.welcome-guide {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+
+    text-align: left;
+
+    font-family: "M PLUS Rounded 1c", sans-serif;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* 每段說明 */
+.welcome-guide p {
+    margin: 0 0 12px 0;
+}
+
+/* 綠色強調文字 */
+.welcome-guide span {
+    color: #79A991;
+    font-weight: 700;
+}
+
+/* 開場文字 */
+.welcome-intro {
+    text-align: center;
+}
+
+.welcome-intro p {
+    margin: 5px 0;
+}
+
+/* 歡迎大字 */
+.welcome-dialog .welcome-intro p.welcome-highlight {
+    font-size: 25px;
+    font-weight: 700;
+    color: #879A83;
+}
+
+/* 說明文字區塊 */
+.welcome-guide {
+    width: fit-content;
+    max-width: 100%;
+    text-align: left;
+}
+
+.welcome-guide p {
+    margin: 0 0 12px;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* 重要提醒 */
+.welcome-dialog p.welcome-important {
+    font-size: 20px;
+    font-weight: 700;
+    color: #C87979;
+    text-align: center;
+}
 /* =========================
   10. 關於我
 ========================= */
@@ -1184,6 +1276,19 @@ details p {
 .calendar,
 .calendar-days {
     overflow: visible !important;
+}
+
+/* 歡迎文字強調 */
+.welcome-important {
+    font-size: 18px;
+    font-weight: 700;
+    color: #cf5a5a;
+}
+
+.welcome-highlight {
+    font-size: 30px;
+    font-weight: 700;
+    color: #879A83;
 }
 
 /* =========================
@@ -1656,6 +1761,7 @@ details p {
     line-height: 1.8;
     letter-spacing: 1px;
     text-align: left;
+    
 }
 
 /* 對話框的小尾巴 */
@@ -2904,3 +3010,184 @@ details p {
 .home-character.jump img {
     animation: character-pop 1s ease-in-out;
 }
+
+/* 22. 排版 */
+
+/*貼在css最底下*/
+@media (max-width: 1100px) {
+
+    html { overflow-x: hidden; }
+    body { padding-top: clamp(70px, 14vw, 100px); }
+
+    #top-banner { height: clamp(70px, 14vw, 130px); }
+    .banner-title { font-size: clamp(34px, 9vw, 70px); }
+    .banner-buttons { right: clamp(8px, 3vw, 45px); gap: clamp(4px, 2vw, 20px); }
+    .banner-icon-button svg { width: clamp(18px, 4vw, 23px); height: clamp(18px, 4vw, 23px); }
+
+    
+    #home-calendar {
+        width: auto;
+        max-width: 1000px;
+        margin: 10px auto 0;
+       
+        padding: 10px clamp(16px, 5vw, 45px);
+    }
+
+    
+    .calendar-frame {
+        outline-width: clamp(5px, 1.2vw, 10px);
+        outline-offset: clamp(10px, 2.5vw, 25px);
+        margin-top: clamp(65px, 12vw, 97px);
+    }
+
+    .calendar-title {
+        font-size: clamp(26px, 6vw, 45px);
+        top: clamp(52px, 9.5vw, 75px);
+        left: clamp(24px, 6vw, 50px);
+    }
+
+    .calendar { border-width: clamp(5px, 1.2vw, 10px); border-radius: clamp(12px, 3vw, 24px); }
+
+    .calendar-weekdays,
+    .calendar-days {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+
+    .calendar-weekdays div {
+        font-size: clamp(11px, 3vw, 30px);
+        padding: clamp(5px, 1.2vw, 10px) 0;
+    }
+
+    .calendar-days > div {
+        min-height: clamp(52px, 11vw, 100px);
+        padding: clamp(3px, 1.2vw, 12px);
+        font-size: clamp(11px, 2.4vw, 20px);
+        border-right-width: clamp(1px, 0.4vw, 3px);
+        border-bottom-width: clamp(1px, 0.4vw, 3px);
+        
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .date-number {
+        width: clamp(18px, 4vw, 30px);
+        height: clamp(18px, 4vw, 30px);
+    }
+
+    .date-label {
+        font-size: clamp(9px, 1.9vw, 18px);
+        margin: 2px 0 0;
+    }
+
+    
+    .calendar-illustration {
+        width: clamp(30px, 8vw, 80px);
+        height: clamp(30px, 8vw, 80px);
+        right: clamp(1px, 1vw, 30px);
+        bottom: -4px;
+    }
+
+    .illustration-tooltip {
+        width: 100px;
+        max-width: 100px;
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 6px 10px;
+        font-size: 12px !important;
+    }
+
+    
+    .home-character {
+        position: relative;
+        left: auto;
+        top: auto;
+        transform: none;
+        width: clamp(150px, 40vw, 320px);
+        margin: clamp(40px, 8vw, 60px) auto 0;
+    }
+
+    
+    #guide-dialog {
+        position: relative;
+        top: auto;
+        right: auto;
+        display: flex;
+        align-items: center;
+        visibility: hidden;
+        width: fit-content;
+        max-width: calc(100% - 40px);
+        min-height: 0;
+        margin: 14px auto 0;
+        padding: 12px 18px;
+        box-sizing: border-box;
+        white-space: normal;
+    }
+    #guide-dialog.showing,
+    #guide-dialog.hiding { visibility: visible; }
+
+    #guide-text { font-size: clamp(14px, 3.5vw, 19px); }
+
+    
+    #guide-dialog::after {
+        top: -11px;
+        bottom: auto;
+        left: 50%;
+        margin-left: -10px;
+        transform: rotate(225deg);
+    }
+
+    
+    .home-buttons {
+        position: relative;
+        top: auto;
+        right: auto;
+        z-index: 60;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        margin: 24px 0 40px;
+    }
+    .home-button {
+        width: clamp(120px, 30vw, 180px);
+        height: clamp(52px, 12vw, 90px);
+        font-size: clamp(18px, 4.5vw, 25px);
+    }
+
+    
+    .welcome-content { width: 90%; min-height: 0; }
+    .welcome-dialog {
+        width: 100%;
+        height: auto;
+        min-height: clamp(260px, 50vw, 600px);
+        padding: 24px clamp(20px, 5vw, 45px);
+    }
+    .welcome-character {
+        left: clamp(-100px, -5vw, -10px);
+        width: clamp(100px, 22vw, 220px);
+        height: clamp(140px, 30vw, 300px);
+    }
+
+    
+    .member-login-box { width: min(320px, 90%); box-sizing: border-box; }
+    .progress-drawer, .history-drawer { width: min(620px, 100%); box-sizing: border-box; }
+    .booking-popup { width: 95%; box-sizing: border-box; }
+    .booking-sheet iframe { height: 70vh; }
+}
+
+
+@media (max-width: 600px) {
+    .progress-info-grid, .history-info-grid { grid-template-columns: 1fr; }
+
+    
+    #commission-items { padding: 40px 14px; }
+    #commission-items .commission-title { font-size: 36px; margin-left: 0; transform: none; }
+    .item-container { grid-template-columns: 1fr; gap: 20px; }
+    #cart-button { width: 64px; height: 64px; right: 16px; bottom: 16px; }
+}
+
+
+@media (min-width: 601px) and (max-width: 1100px) {
+    #commission-items { padding: 60px 30px; }
+    .item-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
